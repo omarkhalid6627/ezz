@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أيادي مصرية – حرف يدوية أصيلة</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ░░ LOADING SCREEN ░░ -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-ornament">✦</div>
+    <div class="loader-title">أيادي مصرية</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- ░░ NAVBAR ░░ -->
+<header class="navbar" id="navbar">
+  <div class="nav-container">
+    <button class="hamburger" id="hamburger" aria-label="القائمة">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">✦</span>
+      <span>أيادي مصرية</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html" class="active">الرئيسية</a>
+      <a href="products.html">المنتجات</a>
+      <a href="#categories">الفئات</a>
+      <a href="#story">قصتنا</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn-dark-mode" id="darkModeToggle" aria-label="الوضع الليلي">🌙</button>
+      <a href="cart.html" class="cart-btn" id="cartBtn">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ░░ HERO SECTION ░░ -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-pattern"></div>
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-subtitle fade-up">من قلب مصر العريقة</p>
+    <h1 class="hero-title fade-up delay-1">حيث تتحدث<br/><span class="gold">الأيادي</span><br/>بلغة الجمال</h1>
+    <p class="hero-desc fade-up delay-2">
+      حرف يدوية أصيلة تحمل روح النوبة، وسيناء، وريف مصر الحبيبة
+    </p>
+    <div class="hero-btns fade-up delay-3">
+      <a href="products.html" class="btn-primary">تسوق الآن</a>
+      <a href="#story" class="btn-outline">اكتشف قصتنا</a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>↓</span>
+    <span>اكتشف</span>
+  </div>
+</section>
+
+<!-- ░░ CATEGORIES SECTION ░░ -->
+<section class="categories section-pad" id="categories">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">تصفح الفئات</span>
+      <h2 class="section-title">حرف من كل ربوع مصر</h2>
+      <div class="ornament-line"><span>✦</span></div>
+    </div>
+    <div class="categories-grid">
+      <a href="products.html?cat=فخار" class="cat-card" data-scroll>
+        <div class="cat-icon">🏺</div>
+        <h3>فخار وخزف</h3>
+        <p>من أفران قنا والفيوم</p>
+        <span class="cat-arrow">←</span>
+      </a>
+      <a href="products.html?cat=سجاجيد" class="cat-card" data-scroll>
+        <div class="cat-icon">🎨</div>
+        <h3>سجاجيد نوبية</h3>
+        <p>نسج يدوي بألوان الصحراء</p>
+        <span class="cat-arrow">←</span>
+      </a>
+      <a href="products.html?cat=تطريز" class="cat-card" data-scroll>
+        <div class="cat-icon">🧵</div>
+        <h3>تطريز سيناوي</h3>
+        <p>أنامل تصنع المعجزات</p>
+        <span class="cat-arrow">←</span>
+      </a>
+      <a href="products.html?cat=جلاليب" class="cat-card" data-scroll>
+        <div class="cat-icon">👘</div>
+        <h3>جلاليب وملابس</h3>
+        <p>بدوي وفلاحي وسيناوي</p>
+        <span class="cat-arrow">←</span>
+      </a>
+      <a href="products.html?cat=نحاس" class="cat-card" data-scroll>
+        <div class="cat-icon">🔱</div>
+        <h3>مشغولات نحاس</h3>
+        <p>لمسة معدنية دافئة</p>
+        <span class="cat-arrow">←</span>
+      </a>
+      <a href="products.html?cat=خيامية" class="cat-card" data-scroll>
+        <div class="cat-icon">🪡</div>
+        <h3>خيامية</h3>
+        <p>فن الخياطة المصري الأصيل</p>
+        <span class="cat-arrow">←</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ BEST SELLERS ░░ -->
+<section class="bestsellers section-pad">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">الأكثر مبيعاً</span>
+      <h2 class="section-title">المفضلة دائماً</h2>
+      <div class="ornament-line"><span>✦</span></div>
+    </div>
+    <div class="scroll-row" id="bestsellerRow">
+      <!-- Populated by JS -->
+    </div>
+    <div class="scroll-fade-right"></div>
+  </div>
+</section>
+
+<!-- ░░ STORY SECTION ░░ -->
+<section class="story section-pad" id="story">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-visual" data-scroll>
+        <div class="story-frame">
+          <div class="story-img-bg"></div>
+          <div class="story-badge">منذ عام 2010</div>
+        </div>
+      </div>
+      <div class="story-text" data-scroll>
+        <span class="section-tag">قصتنا</span>
+        <h2 class="section-title">الحرفي المصري.. فنان بلا تاج</h2>
+        <div class="ornament-line"><span>✦</span></div>
+        <p>
+          في الأزقة العتيقة والبيوت الطينية، تتشكّل تحف لا تُقدَّر بثمن على يد حرفيين مصريين ورثوا الفن جيلاً بعد جيل.
+        </p>
+        <p>
+          نحن جسر بينك وبين هؤلاء الفنانين المجهولين. كل قطعة تشتريها تحمل اسم صانعها وقصة مكانها ودفء روحها.
+        </p>
+        <div class="story-stats">
+          <div class="stat">
+            <span class="stat-num">+200</span>
+            <span class="stat-label">حرفي موهوب</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">+1200</span>
+            <span class="stat-label">قطعة فريدة</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">15</span>
+            <span class="stat-label">محافظة مصرية</span>
+          </div>
+        </div>
+        <a href="products.html" class="btn-primary">تصفح المنتجات</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ NEWSLETTER ░░ -->
+<section class="newsletter">
+  <div class="newsletter-pattern"></div>
+  <div class="container newsletter-inner">
+    <h2>ابقَ على تواصل مع الحرف المصرية</h2>
+    <p>اشترك في نشرتنا البريدية لتعرف أولاً عن المنتجات الجديدة والعروض الحصرية</p>
+    <form class="nl-form" onsubmit="return false;">
+      <input type="email" placeholder="بريدك الإلكتروني..." />
+      <button type="submit" class="btn-primary">اشترك</button>
+    </form>
+  </div>
+</section>
+
+<!-- ░░ FOOTER ░░ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><span>✦</span> أيادي مصرية</div>
+        <p>نحتفي بالحرفة المصرية الأصيلة ونضعها بين يديك أينما كنت.</p>
+      </div>
+      <div class="footer-links">
+        <h4>روابط سريعة</h4>
+        <a href="index.html">الرئيسية</a>
+        <a href="products.html">المنتجات</a>
+        <a href="cart.html">السلة</a>
+        <a href="checkout.html">الدفع</a>
+      </div>
+      <div class="footer-links">
+        <h4>الفئات</h4>
+        <a href="products.html?cat=فخار">فخار</a>
+        <a href="products.html?cat=سجاجيد">سجاجيد</a>
+        <a href="products.html?cat=تطريز">تطريز</a>
+        <a href="products.html?cat=نحاس">نحاس</a>
+      </div>
+      <div class="footer-contact">
+        <h4>تواصل معنا</h4>
+        <p>📍 القاهرة، مصر</p>
+        <p>📞 01000000000</p>
+        <p>✉️ hello@ayademasreya.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 أيادي مصرية – جميع الحقوق محفوظة</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  // Render bestsellers on home
+  document.addEventListener('DOMContentLoaded', () => {
+    const row = document.getElementById('bestsellerRow');
+    if (!row) return;
+    const featured = products.slice(0, 8);
+    featured.forEach(p => {
+      row.innerHTML += `
+        <div class="product-card scroll-card" data-scroll>
+          <a href="product.html?id=${p.id}" class="card-img-wrap">
+            <div class="card-img" style="background:${p.color || '#e8d5b0'}">
+              <span class="card-emoji">${p.emoji || '🎨'}</span>
+            </div>
+            <span class="card-badge">${p.category}</span>
+          </a>
+          <div class="card-body">
+            <h3><a href="product.html?id=${p.id}">${p.name}</a></h3>
+            <div class="card-footer">
+              <span class="price">${p.price} ج.م</span>
+              <button class="add-cart-btn" onclick="addToCart(${p.id})" title="أضف للسلة">
+                <span>+</span> سلة
+              </button>
+            </div>
+          </div>
+        </div>`;
+    });
+    initScrollAnimations();
+  });
+</script>
+</body>
+</html>

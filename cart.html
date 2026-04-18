@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سلة المشتريات – أيادي مصرية</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ░░ NAVBAR ░░ -->
+<header class="navbar" id="navbar">
+  <div class="nav-container">
+    <button class="hamburger" id="hamburger" aria-label="القائمة">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">✦</span>
+      <span>أيادي مصرية</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">الرئيسية</a>
+      <a href="products.html">المنتجات</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn-dark-mode" id="darkModeToggle" aria-label="الوضع الليلي">🌙</button>
+      <a href="cart.html" class="cart-btn active" id="cartBtn">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ░░ PAGE HEADER ░░ -->
+<div class="page-header">
+  <div class="page-header-pattern"></div>
+  <div class="container">
+    <h1>سلة المشتريات</h1>
+    <nav class="breadcrumb">
+      <a href="index.html">الرئيسية</a>
+      <span>›</span>
+      <span>السلة</span>
+    </nav>
+  </div>
+</div>
+
+<!-- ░░ CART SECTION ░░ -->
+<section class="cart-section section-pad">
+  <div class="container">
+    <div class="cart-layout" id="cartLayout">
+      <!-- Populated by JS -->
+    </div>
+    <!-- Empty state -->
+    <div class="empty-cart" id="emptyCart" style="display:none;">
+      <div class="empty-icon">🛒</div>
+      <h3>سلتك فارغة!</h3>
+      <p>أضف بعض الحرف الجميلة إلى سلتك</p>
+      <a href="products.html" class="btn-primary">تصفح المنتجات</a>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ FOOTER ░░ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2025 أيادي مصرية – جميع الحقوق محفوظة</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', renderCart);
+
+function renderCart() {
+  const cart = getCart();
+  const layout = document.getElementById('cartLayout');
+  const empty = document.getElementById('emptyCart');
+
+  if (cart.length === 0) {
+    layout.innerHTML = '';
+    empty.style.display = 'flex';
+    return;
+  }
+  empty.style.display = 'none';
+
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const shipping = subtotal > 500 ? 0 : 60;
+  const total = subtotal + shipping;
+
+  layout.innerHTML = `
+    <div class="cart-items">
+      <div class="cart-header-row">
+        <span>المنتج</span>
+        <span>السعر</span>
+        <span>الكمية</span>
+        <span>الإجمالي</span>
+        <span></span>
+      </div>
+      ${cart.map(item => `
+        <div class="cart-item" id="item-${item.id}">
+          <div class="ci-product">
+            <div class="ci-img" style="background:${item.color}">
+              <span>${item.emoji}</span>
+            </div>
+            <div class="ci-info">
+              <a href="product.html?id=${item.id}" class="ci-name">${item.name}</a>
+              <span class="ci-cat">${item.category}</span>
+            </div>
+          </div>
+          <div class="ci-price">${item.price} ج.م</div>
+          <div class="ci-qty">
+            <div class="qty-control">
+              <button onclick="updateCartQty(${item.id}, -1)">−</button>
+              <span>${item.qty}</span>
+              <button onclick="updateCartQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+          <div class="ci-total">${(item.price * item.qty).toLocaleString()} ج.م</div>
+          <button class="ci-remove" onclick="removeFromCart(${item.id})" title="حذف">✕</button>
+        </div>
+      `).join('')}
+      <div class="cart-actions">
+        <button class="btn-outline" onclick="clearCart()">🗑 إفراغ السلة</button>
+        <a href="products.html" class="btn-outline">← متابعة التسوق</a>
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <h3>ملخص الطلب</h3>
+      <div class="summary-row">
+        <span>المجموع الجزئي</span>
+        <span>${subtotal.toLocaleString()} ج.م</span>
+      </div>
+      <div class="summary-row">
+        <span>الشحن</span>
+        <span>${shipping === 0 ? '<span class="free-ship">مجاني</span>' : shipping + ' ج.م'}</span>
+      </div>
+      ${shipping > 0 ? `<div class="ship-note">🎁 أضف ${(500 - subtotal).toFixed(0)} ج.م للشحن المجاني!</div>` : ''}
+      <div class="summary-divider"></div>
+      <div class="summary-row total">
+        <span>الإجمالي</span>
+        <span>${total.toLocaleString()} ج.م</span>
+      </div>
+      <a href="checkout.html" class="btn-primary full-width" style="margin-top:1.5rem;display:block;text-align:center">
+        إتمام الشراء →
+      </a>
+      <div class="secure-note">🔒 دفع آمن ومشفر</div>
+    </div>
+  `;
+}
+
+function updateCartQty(id, delta) {
+  let cart = getCart();
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty = Math.max(1, item.qty + delta);
+  saveCart(cart);
+  updateCartCount();
+  renderCart();
+}
+
+function removeFromCart(id) {
+  const el = document.getElementById(`item-${id}`);
+  if (el) {
+    el.style.opacity = '0';
+    el.style.transform = 'translateX(2rem)';
+    el.style.transition = 'all .3s ease';
+    setTimeout(() => {
+      let cart = getCart().filter(i => i.id !== id);
+      saveCart(cart);
+      updateCartCount();
+      renderCart();
+    }, 300);
+  }
+}
+
+function clearCart() {
+  if (confirm('هل تريد إفراغ السلة؟')) {
+    saveCart([]);
+    updateCartCount();
+    renderCart();
+  }
+}
+</script>
+</body>
+</html>

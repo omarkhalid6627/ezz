@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تفاصيل المنتج – أيادي مصرية</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ░░ NAVBAR ░░ -->
+<header class="navbar" id="navbar">
+  <div class="nav-container">
+    <button class="hamburger" id="hamburger" aria-label="القائمة">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">✦</span>
+      <span>أيادي مصرية</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">الرئيسية</a>
+      <a href="products.html">المنتجات</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn-dark-mode" id="darkModeToggle" aria-label="الوضع الليلي">🌙</button>
+      <a href="cart.html" class="cart-btn" id="cartBtn">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ░░ PRODUCT DETAIL ░░ -->
+<section class="product-detail section-pad" id="productDetail">
+  <div class="container">
+    <!-- Populated by JS -->
+  </div>
+</section>
+
+<!-- ░░ RELATED PRODUCTS ░░ -->
+<section class="related section-pad">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">قد يعجبك أيضاً</span>
+      <h2 class="section-title">منتجات ذات صلة</h2>
+      <div class="ornament-line"><span>✦</span></div>
+    </div>
+    <div class="scroll-row" id="relatedRow"></div>
+  </div>
+</section>
+
+<!-- ░░ FOOTER ░░ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2025 أيادي مصرية – جميع الحقوق محفوظة</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const id = parseInt(params.get('id'));
+  const product = products.find(p => p.id === id);
+
+  if (!product) {
+    document.getElementById('productDetail').innerHTML = `
+      <div class="container" style="text-align:center;padding:4rem 0;">
+        <h2>المنتج غير موجود</h2>
+        <a href="products.html" class="btn-primary" style="margin-top:1rem;display:inline-block">عودة للمنتجات</a>
+      </div>`;
+    return;
+  }
+
+  document.title = `${product.name} – أيادي مصرية`;
+
+  // Fake gallery: 3 color variants of the main image
+  const galleryColors = [product.color, shadeColor(product.color, -15), shadeColor(product.color, 20)];
+
+  document.getElementById('productDetail').querySelector('.container').innerHTML = `
+    <nav class="breadcrumb" style="margin-bottom:2rem">
+      <a href="index.html">الرئيسية</a>
+      <span>›</span>
+      <a href="products.html">المنتجات</a>
+      <span>›</span>
+      <a href="products.html?cat=${product.category}">${product.category}</a>
+      <span>›</span>
+      <span>${product.name}</span>
+    </nav>
+    <div class="detail-grid">
+      <!-- Gallery -->
+      <div class="detail-gallery">
+        <div class="main-img" id="mainImg" style="background:${product.color}">
+          <span style="font-size:7rem">${product.emoji}</span>
+        </div>
+        <div class="thumb-row">
+          ${galleryColors.map((c, i) => `
+            <div class="thumb ${i === 0 ? 'active' : ''}"
+              style="background:${c}"
+              onclick="selectThumb(this, '${c}')">
+              <span>${product.emoji}</span>
+            </div>`).join('')}
+        </div>
+      </div>
+      <!-- Info -->
+      <div class="detail-info">
+        <span class="detail-cat">${product.category}</span>
+        <h1 class="detail-name">${product.name}</h1>
+        <div class="detail-price">${product.price} <span>ج.م</span></div>
+
+        <div class="detail-story">
+          <div class="story-icon">📖</div>
+          <div>
+            <h4>قصة المنتج</h4>
+            <p>${product.story || product.description}</p>
+          </div>
+        </div>
+
+        <div class="detail-meta">
+          <div class="meta-item">
+            <span class="meta-icon">🏺</span>
+            <span>صناعة يدوية 100%</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-icon">📍</span>
+            <span>${product.origin || 'مصر'}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-icon">✅</span>
+            <span>ضمان الأصالة</span>
+          </div>
+        </div>
+
+        <div class="qty-row">
+          <label>الكمية:</label>
+          <div class="qty-control">
+            <button onclick="changeQty(-1)">−</button>
+            <span id="qtyVal">1</span>
+            <button onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+
+        <div class="detail-btns">
+          <button class="btn-primary full-width" onclick="addToCartQty(${product.id})">
+            🛒 أضف إلى السلة
+          </button>
+          <a href="cart.html" class="btn-outline full-width" style="margin-top:.75rem;display:block;text-align:center">عرض السلة</a>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Related products
+  const related = products.filter(p => p.category === product.category && p.id !== id).slice(0, 6);
+  const relRow = document.getElementById('relatedRow');
+  related.forEach(p => {
+    relRow.innerHTML += `
+      <div class="product-card scroll-card" data-scroll>
+        <a href="product.html?id=${p.id}" class="card-img-wrap">
+          <div class="card-img" style="background:${p.color || '#e8d5b0'}">
+            <span class="card-emoji">${p.emoji || '🎨'}</span>
+          </div>
+          <span class="card-badge">${p.category}</span>
+        </a>
+        <div class="card-body">
+          <h3><a href="product.html?id=${p.id}">${p.name}</a></h3>
+          <div class="card-footer">
+            <span class="price">${p.price} ج.م</span>
+            <button class="add-cart-btn" onclick="addToCart(${p.id})"><span>+</span> سلة</button>
+          </div>
+        </div>
+      </div>`;
+  });
+
+  initScrollAnimations();
+});
+
+let currentQty = 1;
+function changeQty(delta) {
+  currentQty = Math.max(1, currentQty + delta);
+  document.getElementById('qtyVal').textContent = currentQty;
+}
+
+function addToCartQty(id) {
+  for (let i = 0; i < currentQty; i++) addToCart(id);
+}
+
+function selectThumb(el, color) {
+  document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('mainImg').style.background = color;
+}
+
+function shadeColor(hex, percent) {
+  if (!hex || !hex.startsWith('#')) return hex;
+  let r = parseInt(hex.slice(1,3),16);
+  let g = parseInt(hex.slice(3,5),16);
+  let b = parseInt(hex.slice(5,7),16);
+  r = Math.min(255, Math.max(0, r + Math.round(r * percent / 100)));
+  g = Math.min(255, Math.max(0, g + Math.round(g * percent / 100)));
+  b = Math.min(255, Math.max(0, b + Math.round(b * percent / 100)));
+  return `#${r.toString(16).padStart(2,'0')}${g.toString(16).padStart(2,'0')}${b.toString(16).padStart(2,'0')}`;
+}
+</script>
+</body>
+</html>

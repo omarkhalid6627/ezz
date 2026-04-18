@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المنتجات – أيادي مصرية</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ░░ NAVBAR ░░ -->
+<header class="navbar" id="navbar">
+  <div class="nav-container">
+    <button class="hamburger" id="hamburger" aria-label="القائمة">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">✦</span>
+      <span>أيادي مصرية</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">الرئيسية</a>
+      <a href="products.html" class="active">المنتجات</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn-dark-mode" id="darkModeToggle" aria-label="الوضع الليلي">🌙</button>
+      <a href="cart.html" class="cart-btn" id="cartBtn">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ░░ PAGE HEADER ░░ -->
+<div class="page-header">
+  <div class="page-header-pattern"></div>
+  <div class="container">
+    <h1>كل المنتجات</h1>
+    <p>اكتشف حرفاً فريدة من قلب مصر</p>
+    <nav class="breadcrumb">
+      <a href="index.html">الرئيسية</a>
+      <span>›</span>
+      <span>المنتجات</span>
+    </nav>
+  </div>
+</div>
+
+<!-- ░░ PRODUCTS SECTION ░░ -->
+<section class="products-section section-pad">
+  <div class="container">
+
+    <!-- Search + Filters -->
+    <div class="filters-bar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="ابحث عن منتج..." class="search-input" />
+      </div>
+      <div class="filter-chips" id="filterChips">
+        <button class="chip active" data-cat="الكل">الكل</button>
+        <button class="chip" data-cat="فخار">فخار</button>
+        <button class="chip" data-cat="سجاجيد">سجاجيد</button>
+        <button class="chip" data-cat="تطريز">تطريز</button>
+        <button class="chip" data-cat="جلاليب">جلاليب</button>
+        <button class="chip" data-cat="نحاس">نحاس</button>
+        <button class="chip" data-cat="خيامية">خيامية</button>
+        <button class="chip" data-cat="جلود">جلود</button>
+        <button class="chip" data-cat="سلال">سلال</button>
+        <button class="chip" data-cat="يافطات">يافطات</button>
+        <button class="chip" data-cat="حيوانات محنطة">محنطات</button>
+      </div>
+      <div class="sort-wrap">
+        <select id="sortSelect" class="sort-select">
+          <option value="default">الترتيب الافتراضي</option>
+          <option value="price-asc">السعر: الأقل</option>
+          <option value="price-desc">السعر: الأعلى</option>
+          <option value="name">الاسم</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Result count -->
+    <div class="results-count" id="resultsCount"></div>
+
+    <!-- Products Grid -->
+    <div class="products-grid" id="productsGrid">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <div class="empty-icon">🏺</div>
+      <h3>لم نجد ما تبحث عنه</h3>
+      <p>جرب كلمة بحث مختلفة أو فئة أخرى</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ░░ FOOTER ░░ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2025 أيادي مصرية – جميع الحقوق محفوظة</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Read URL param for category pre-filter
+  const params = new URLSearchParams(window.location.search);
+  const urlCat = params.get('cat');
+
+  let activeCategory = urlCat || 'الكل';
+  let searchTerm = '';
+  let sortMode = 'default';
+
+  // Activate chip from URL
+  if (urlCat) {
+    document.querySelectorAll('.chip').forEach(c => {
+      c.classList.toggle('active', c.dataset.cat === urlCat);
+    });
+  }
+
+  function renderProducts() {
+    const grid = document.getElementById('productsGrid');
+    const empty = document.getElementById('emptyState');
+    const countEl = document.getElementById('resultsCount');
+
+    let filtered = products.filter(p => {
+      const matchCat = activeCategory === 'الكل' || p.category === activeCategory;
+      const matchSearch = p.name.includes(searchTerm) || p.description.includes(searchTerm);
+      return matchCat && matchSearch;
+    });
+
+    if (sortMode === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+    if (sortMode === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+    if (sortMode === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+
+    countEl.textContent = `عرض ${filtered.length} منتج`;
+
+    if (filtered.length === 0) {
+      grid.innerHTML = '';
+      empty.style.display = 'flex';
+      return;
+    }
+    empty.style.display = 'none';
+
+    grid.innerHTML = filtered.map(p => `
+      <div class="product-card" data-scroll>
+        <a href="product.html?id=${p.id}" class="card-img-wrap">
+          <div class="card-img" style="background:${p.color || '#e8d5b0'}">
+            <span class="card-emoji">${p.emoji || '🎨'}</span>
+          </div>
+          <span class="card-badge">${p.category}</span>
+          <div class="card-hover-overlay">
+            <span>عرض التفاصيل</span>
+          </div>
+        </a>
+        <div class="card-body">
+          <h3><a href="product.html?id=${p.id}">${p.name}</a></h3>
+          <p class="card-desc">${p.description.substring(0, 70)}...</p>
+          <div class="card-footer">
+            <span class="price">${p.price} ج.م</span>
+            <button class="add-cart-btn" onclick="addToCart(${p.id})" title="أضف للسلة">
+              <span>+</span> سلة
+            </button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    initScrollAnimations();
+  }
+
+  // Filter chips
+  document.getElementById('filterChips').addEventListener('click', e => {
+    if (e.target.classList.contains('chip')) {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      e.target.classList.add('active');
+      activeCategory = e.target.dataset.cat;
+      renderProducts();
+    }
+  });
+
+  // Search
+  document.getElementById('searchInput').addEventListener('input', e => {
+    searchTerm = e.target.value.trim();
+    renderProducts();
+  });
+
+  // Sort
+  document.getElementById('sortSelect').addEventListener('change', e => {
+    sortMode = e.target.value;
+    renderProducts();
+  });
+
+  renderProducts();
+});
+</script>
+</body>
+</html>
