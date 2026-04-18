@@ -86,7 +86,7 @@ button, select, input, textarea { font-family: var(--font-body); }
   display: flex; align-items: center; justify-content: center;
   transition: opacity .6s ease, visibility .6s ease;
 }
-#loader.hidden { opacity: 0; visibility: hidden; }
+#loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
 .loader-inner { text-align: center; color: var(--sand); }
 
